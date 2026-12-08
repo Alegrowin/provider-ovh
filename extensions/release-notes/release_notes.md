@@ -46,7 +46,13 @@
   cluster-scoped ones. Only Go code importing `apis/{cluster,namespaced}/...`
   directly needs to change.
 
+### Changed
+- Go moves from 1.27.3 to 1.27.4, which fixes GO-2026-6859 in `net/http`.
+
 ### Upgrade notes
+- Requires Crossplane v2.0 or later. Verified with a fresh install on
+  Crossplane 2.0.2 and an in-place upgrade from v2.23.1 on Crossplane 2.1.3
+  and 2.4.2, where the new package is a drop-in replacement.
 - crossplane-runtime now adds the `finalizer.providerconfigusage.crossplane.io`
   finalizer to the ProviderConfigUsage of each managed resource it reconciles,
   so a ProviderConfig stays protected while its managed resources are being
@@ -57,8 +63,18 @@
   and namespace deletion. To clean up, remove the finalizer from
   `providerconfigusages.ovh.edixos.io` and
   `providerconfigusages.ovh.m.edixos.io` (the latter are namespaced).
+  Rolling forward again to this release also releases them, as an
+  alternative to the manual cleanup.
 - controller-runtime v0.23 turns on its priority queue for all controllers by
   default. The provider does not override this.
+
+### Known issues
+- On Crossplane 2.4.x, deleting an `IAMResourceGroup` can rarely get stuck
+  (3 of 34 deletes in testing). The finalizer removal hits a conflict, the
+  next reconcile reads the already deleted group, and the OVH Terraform
+  provider 2.23.0 returns that 404 as an error instead of treating the
+  resource as gone. Upgrading the OVH Terraform provider to 2.24.0 or later,
+  in a follow-up PR, fixes it.
 
 ## v2.23.1 - 2026-10-26
 ### Fixed
