@@ -179,7 +179,6 @@ func main() {
 		OperationTrackerStore: operationTrackerStore,
 		WorkspaceStore:        terraform.NewWorkspaceStore(log),
 		SetupFn:               clients.TerraformSetupBuilder(*terraformVersion, *providerSource, *providerVersion),
-		StartWebhooks:         *certsDir != "",
 	}
 
 	namespacedOpts := tjcontroller.Options{
@@ -199,7 +198,6 @@ func main() {
 		OperationTrackerStore: operationTrackerStore,
 		WorkspaceStore:        terraform.NewWorkspaceStore(log),
 		SetupFn:               clients.TerraformSetupBuilder(*terraformVersion, *providerSource, *providerVersion),
-		StartWebhooks:         *certsDir != "",
 	}
 
 	if *enableManagementPolicies {
@@ -225,6 +223,7 @@ func main() {
 		namespacedOpts.ChangeLogOptions = &clo
 	}
 
+	// Webhooks are registered eagerly on every replica before mgr.Start so followers can serve conversions.
 	if *certsDir != "" {
 		kingpin.FatalIfError(controllerCluster.SetupWebhookWithManager(mgr), "Cannot setup cluster-scoped webhooks")
 		kingpin.FatalIfError(controllerNamespaced.SetupWebhookWithManager(mgr), "Cannot setup namespaced webhooks")
