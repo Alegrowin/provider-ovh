@@ -4,6 +4,47 @@
 
 ## Unreleased
 
+### Fixed
+- A healthy managed resource no longer gets a new `Synced` condition
+  `lastTransitionTime`, and so no longer writes to the API server, on every
+  poll. crossplane-runtime v2.1.0 compared `observedGeneration` in
+  `Condition.Equal`, and upjet and the managed reconciler set `ReconcileSuccess`
+  with different generations, so each poll counted as a transition
+  ([crossplane-runtime#906](https://github.com/crossplane/crossplane-runtime/pull/906),
+  [upjet#591](https://github.com/crossplane/upjet/issues/591)).
+
+### Changed (breaking)
+- crossplane-runtime moves from v2.1.0 to v2.4.4, upjet from v2.2.0 to
+  v2.5.1, controller-runtime from v0.22.0 to v0.23.3 and the Kubernetes
+  libraries to v0.35.3.
+- Every managed resource CRD, in both API groups, gains the optional
+  `status.lastHandledReconcileAt` field, inherited from the Crossplane core
+  `ObservedStatus` type. crossplane-runtime records the last handled
+  `crossplane.io/reconcile-requested-at` token there only for resources that
+  implement `Get/SetLastHandledReconcileAt`, and the generated provider-ovh
+  types do not, so the provider leaves it empty. The change is additive:
+  existing manifests and stored objects are unaffected.
+- Go API: the core Crossplane types (`ResourceSpec`, `Reference`, `Selector`,
+  `SecretKeySelector`, ...) now come from
+  `github.com/crossplane/crossplane/apis/v2/core/v2` instead of
+  `github.com/crossplane/crossplane-runtime/v2/apis/common/{v1,v2}`, which no
+  longer exists. Only Go code importing `apis/{cluster,namespaced}/...`
+  directly needs to update its imports.
+
+### Upgrade notes
+- crossplane-runtime now adds the `finalizer.providerconfigusage.crossplane.io`
+  finalizer to the ProviderConfigUsage of each managed resource it reconciles,
+  so a ProviderConfig stays protected while its managed resources are being
+  deleted
+  ([crossplane-runtime#1113](https://github.com/crossplane/crossplane-runtime/pull/1113)).
+  Earlier provider-ovh releases do not know about this finalizer. After a
+  rollback to one of them, usages can stay stuck on it and block ProviderConfig
+  and namespace deletion. To clean up, remove the finalizer from
+  `providerconfigusages.ovh.edixos.io` and
+  `providerconfigusages.ovh.m.edixos.io` (the latter are namespaced).
+- controller-runtime v0.23 turns on its priority queue for all controllers by
+  default. The provider does not override this.
+
 ## v2.23.1 - 2026-10-26
 ### Fixed
 - `ProjectDatabasePostgresqlUser`: refresh no longer fails with

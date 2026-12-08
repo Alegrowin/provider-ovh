@@ -109,6 +109,16 @@ linters:
       - linters:
           - gosec
         text: "G104:"
+      # crossplane-runtime event.NewAPIRecorder still takes a record.EventRecorder.
+      - linters:
+          - staticcheck
+        path: internal/controller/
+        text: "SA1019:.*GetEventRecorderFor is deprecated"
+      # Cluster-scoped MRs still implement resource.LegacyManaged.
+      - linters:
+          - staticcheck
+        path: internal/clients/
+        text: "SA1019:.*LegacyManaged is deprecated"
     paths:
       - zz_\..+\.go$
       - third_party$

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CapabilitiesInitParameters struct {
@@ -176,11 +175,11 @@ type FileShareInitParameters struct {
 
 	// Reference to a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// File share type (e.g. `STANDARD_1AZ`). Required unless `create_from` is set; with `create_from`, the type of the snapshot's source file share is used
 	ShareType *string `json:"shareType,omitempty" tf:"share_type,omitempty"`
@@ -278,11 +277,11 @@ type FileShareParameters struct {
 
 	// Reference to a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a FileShareNetwork in storage to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// File share type (e.g. `STANDARD_1AZ`). Required unless `create_from` is set; with `create_from`, the type of the snapshot's source file share is used
 	// +kubebuilder:validation:Optional
@@ -312,8 +311,8 @@ type FileShareSpec struct {
 
 // FileShareStatus defines the observed state of FileShare.
 type FileShareStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FileShareObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FileShareObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

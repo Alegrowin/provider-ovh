@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AttachedInstancesInitParameters struct {
@@ -293,8 +293,8 @@ type LocationParameters struct {
 
 // BlockVolumeSpec defines the desired state of BlockVolume
 type BlockVolumeSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     BlockVolumeParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   BlockVolumeParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -310,8 +310,8 @@ type BlockVolumeSpec struct {
 
 // BlockVolumeStatus defines the observed state of BlockVolume.
 type BlockVolumeStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BlockVolumeObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BlockVolumeObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FileShareNetworkCurrentStateInitParameters struct {
@@ -138,8 +138,8 @@ type FileShareNetworkParameters struct {
 
 // FileShareNetworkSpec defines the desired state of FileShareNetwork
 type FileShareNetworkSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     FileShareNetworkParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   FileShareNetworkParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -155,8 +155,8 @@ type FileShareNetworkSpec struct {
 
 // FileShareNetworkStatus defines the observed state of FileShareNetwork.
 type FileShareNetworkStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FileShareNetworkObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FileShareNetworkObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

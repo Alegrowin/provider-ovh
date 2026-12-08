@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AllocationPoolsInitParameters struct {
@@ -184,11 +183,11 @@ type PrivateVrackSubnetInitParameters struct {
 
 	// Reference to a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// Region code
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
@@ -289,11 +288,11 @@ type PrivateVrackSubnetParameters struct {
 
 	// Reference to a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateVrackNetwork in network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// Region code
 	// +kubebuilder:validation:Optional
@@ -323,8 +322,8 @@ type PrivateVrackSubnetSpec struct {
 
 // PrivateVrackSubnetStatus defines the observed state of PrivateVrackSubnet.
 type PrivateVrackSubnetStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PrivateVrackSubnetObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PrivateVrackSubnetObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
