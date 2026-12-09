@@ -48,6 +48,15 @@ jobs:
           fetch-depth: 0
           tags: true
 
+      - name: Fetch base branch for PR
+        if: github.event_name == 'pull_request'
+        run: git fetch origin ${{ github.base_ref }}:${{ github.base_ref }}
+
+      - name: Setup Go
+        uses: actions/setup-go@6edd4406fa81c3da01a34fa6f6343087c207a568 # v3
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
       - name: Get modified CRDs
         id: modified-crds
         uses: tj-actions/changed-files@v41

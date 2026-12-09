@@ -4,7 +4,7 @@
 PROJECT_NAME ?= provider-ovh
 PROJECT_REPO ?= github.com/edixos/$(PROJECT_NAME)
 
-export TERRAFORM_VERSION ?= 1.15.9
+export TERRAFORM_VERSION ?= 1.17.3
 
 export TERRAFORM_PROVIDER_SOURCE ?= ovh/ovh
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/ovh/terraform-provider-ovh
@@ -56,7 +56,7 @@ CRDDIFF_VERSION = v0.12.1
 # Default Crossplane chart version used by controlplane.mk. Set here so we don't
 # have to modify the build/ submodule files. This prevents passing an empty
 # value to `--version` in helm which causes the 'flag needs an argument' error.
-CROSSPLANE_VERSION ?= 2.1.3
+CROSSPLANE_VERSION ?= 2.4.4
 
 -include build/makelib/k8s_tools.mk
 
@@ -197,7 +197,7 @@ local-deploy: build controlplane.up local.xpkg.deploy.provider.$(PROJECT_NAME)
 
 e2e: local-deploy uptest
 
-crddiff: $(UPTEST)
+crddiff:
 	@$(INFO) Checking breaking CRD schema changes
 	@for crd in $${MODIFIED_CRD_LIST}; do \
 		if ! git cat-file -e "$${GITHUB_BASE_REF}:$${crd}" 2>/dev/null; then \
@@ -205,7 +205,7 @@ crddiff: $(UPTEST)
 			continue ; \
 		fi ; \
 		echo "Checking $${crd} for breaking API changes..." ; \
-		changes_detected=$$($(UPTEST) crddiff revision <(git cat-file -p "$${GITHUB_BASE_REF}:$${crd}") "$${crd}" 2>&1) ; \
+		changes_detected=$$(go run github.com/upbound/uptest/cmd/crddiff@$(CRDDIFF_VERSION) revision --enable-upjet-extensions <(git cat-file -p "$${GITHUB_BASE_REF}:$${crd}") "$${crd}" 2>&1) ; \
 		if [[ $$? != 0 ]] ; then \
 			printf "\033[31m"; echo "Breaking change detected!"; printf "\033[0m" ; \
 			echo "$${changes_detected}" ; \
