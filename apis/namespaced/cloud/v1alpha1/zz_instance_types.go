@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AddressesInitParameters struct {
@@ -175,11 +174,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a InstanceGroup in cloud to populate groupId.
 	// +kubebuilder:validation:Optional
-	GroupIDRef *v1.NamespacedReference `json:"groupIdRef,omitempty" tf:"-"`
+	GroupIDRef *v2.NamespacedReference `json:"groupIdRef,omitempty" tf:"-"`
 
 	// Selector for a InstanceGroup in cloud to populate groupId.
 	// +kubebuilder:validation:Optional
-	GroupIDSelector *v1.NamespacedSelector `json:"groupIdSelector,omitempty" tf:"-"`
+	GroupIDSelector *v2.NamespacedSelector `json:"groupIdSelector,omitempty" tf:"-"`
 
 	// Image ID to boot from. Omit for a boot-from-volume instance. **WARNING**: changing it rebuilds the instance and **wipes the root disk**
 	ImageID *string `json:"imageId,omitempty" tf:"image_id,omitempty"`
@@ -201,11 +200,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a SSHKey in cloud to populate sshKeyName.
 	// +kubebuilder:validation:Optional
-	SSHKeyNameRef *v1.NamespacedReference `json:"sshKeyNameRef,omitempty" tf:"-"`
+	SSHKeyNameRef *v2.NamespacedReference `json:"sshKeyNameRef,omitempty" tf:"-"`
 
 	// Selector for a SSHKey in cloud to populate sshKeyName.
 	// +kubebuilder:validation:Optional
-	SSHKeyNameSelector *v1.NamespacedSelector `json:"sshKeyNameSelector,omitempty" tf:"-"`
+	SSHKeyNameSelector *v2.NamespacedSelector `json:"sshKeyNameSelector,omitempty" tf:"-"`
 
 	// IDs of security groups applied to all interfaces. Omit it to let the platform apply the project's `default` security group; set an explicit empty list (`[]`) to apply no security group at all (the instance then accepts no inbound traffic)
 	SecurityGroupIds []*string `json:"securityGroupIds,omitempty" tf:"security_group_ids,omitempty"`
@@ -216,7 +215,7 @@ type InstanceInitParameters struct {
 	Shares []InstanceSharesInitParameters `json:"shares,omitempty" tf:"shares,omitempty"`
 
 	// Cloud-init user data injected at boot, base64-encoded (standard encoding, 65535 bytes max). Pass it through `base64encode()`. **WARNING**: changing this value to another non-empty one **reinstalls the instance** (rebuild on the current image — the root disk is wiped); setting it to `""` is an explicit clear and **also reinstalls the instance**; removing the argument from the configuration only drops it from state, the instance keeps the user data it booted with and is **not** rebuilt
-	UserDataSecretRef *v1.LocalSecretKeySelector `json:"userDataSecretRef,omitempty" tf:"-"`
+	UserDataSecretRef *v2.LocalSecretKeySelector `json:"userDataSecretRef,omitempty" tf:"-"`
 
 	// IDs of block-storage volumes attached to the instance
 	VolumeIds []*string `json:"volumeIds,omitempty" tf:"volume_ids,omitempty"`
@@ -344,11 +343,11 @@ type InstanceParameters struct {
 
 	// Reference to a InstanceGroup in cloud to populate groupId.
 	// +kubebuilder:validation:Optional
-	GroupIDRef *v1.NamespacedReference `json:"groupIdRef,omitempty" tf:"-"`
+	GroupIDRef *v2.NamespacedReference `json:"groupIdRef,omitempty" tf:"-"`
 
 	// Selector for a InstanceGroup in cloud to populate groupId.
 	// +kubebuilder:validation:Optional
-	GroupIDSelector *v1.NamespacedSelector `json:"groupIdSelector,omitempty" tf:"-"`
+	GroupIDSelector *v2.NamespacedSelector `json:"groupIdSelector,omitempty" tf:"-"`
 
 	// Image ID to boot from. Omit for a boot-from-volume instance. **WARNING**: changing it rebuilds the instance and **wipes the root disk**
 	// +kubebuilder:validation:Optional
@@ -376,11 +375,11 @@ type InstanceParameters struct {
 
 	// Reference to a SSHKey in cloud to populate sshKeyName.
 	// +kubebuilder:validation:Optional
-	SSHKeyNameRef *v1.NamespacedReference `json:"sshKeyNameRef,omitempty" tf:"-"`
+	SSHKeyNameRef *v2.NamespacedReference `json:"sshKeyNameRef,omitempty" tf:"-"`
 
 	// Selector for a SSHKey in cloud to populate sshKeyName.
 	// +kubebuilder:validation:Optional
-	SSHKeyNameSelector *v1.NamespacedSelector `json:"sshKeyNameSelector,omitempty" tf:"-"`
+	SSHKeyNameSelector *v2.NamespacedSelector `json:"sshKeyNameSelector,omitempty" tf:"-"`
 
 	// IDs of security groups applied to all interfaces. Omit it to let the platform apply the project's `default` security group; set an explicit empty list (`[]`) to apply no security group at all (the instance then accepts no inbound traffic)
 	// +kubebuilder:validation:Optional
@@ -395,7 +394,7 @@ type InstanceParameters struct {
 
 	// Cloud-init user data injected at boot, base64-encoded (standard encoding, 65535 bytes max). Pass it through `base64encode()`. **WARNING**: changing this value to another non-empty one **reinstalls the instance** (rebuild on the current image — the root disk is wiped); setting it to `""` is an explicit clear and **also reinstalls the instance**; removing the argument from the configuration only drops it from state, the instance keeps the user data it booted with and is **not** rebuilt
 	// +kubebuilder:validation:Optional
-	UserDataSecretRef *v1.LocalSecretKeySelector `json:"userDataSecretRef,omitempty" tf:"-"`
+	UserDataSecretRef *v2.LocalSecretKeySelector `json:"userDataSecretRef,omitempty" tf:"-"`
 
 	// IDs of block-storage volumes attached to the instance
 	// +kubebuilder:validation:Optional
@@ -520,8 +519,8 @@ type InstanceSpec struct {
 
 // InstanceStatus defines the observed state of Instance.
 type InstanceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

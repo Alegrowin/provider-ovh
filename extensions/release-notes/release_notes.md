@@ -4,6 +4,78 @@
 
 ## Unreleased
 
+### Fixed
+- A healthy managed resource whose observed state does not change no longer
+  gets a new `Synced` condition `lastTransitionTime` on every poll, so its
+  status update leaves the object unchanged and the API server makes no write
+  (no `resourceVersion` bump, no watch event). The provider still sends the
+  status update each poll. upjet sets `ReconcileSuccess` with
+  `observedGeneration` 0 in both async Observe paths, then the managed
+  reconciler sets it with the real generation. `Condition.Equal` in
+  `github.com/crossplane/crossplane/apis/v2` (`core/v2/condition.go`, pulled in
+  by crossplane-runtime v2.4.4, originally
+  [crossplane-runtime#906](https://github.com/crossplane/crossplane-runtime/pull/906))
+  now treats `observedGeneration` 0 as matching, so the two compare equal. The
+  upjet root cause is still open as
+  [upjet#591](https://github.com/crossplane/upjet/issues/591).
+- Resources whose `status.atProvider` changes between polls still write on
+  every poll. For example a `ProjectStorage` bucket with changing contents
+  updates `objects`, `objectsCount` and `objectsSize`; `hideObjects: true`
+  drops the `objects` list.
+
+### Changed (breaking)
+- crossplane-runtime moves from v2.1.0 to v2.4.4, upjet from v2.2.0 to
+  v2.5.1, controller-runtime from v0.22.0 to v0.23.3, controller-tools from
+  v0.18.0 to v0.20.0, the Kubernetes libraries from v0.35.0 to v0.35.3 and
+  apiextensions-apiserver from v0.34.0 to v0.35.3. The provider now depends on
+  `github.com/crossplane/crossplane/apis/v2` v2.4.1.
+- Every managed resource CRD, in both API groups, gains the optional
+  `status.lastHandledReconcileAt` field, inherited from the Crossplane core
+  `ObservedStatus` type. crossplane-runtime records the last handled
+  `crossplane.io/reconcile-requested-at` token there only for resources that
+  implement `Get/SetLastHandledReconcileAt`, and the generated provider-ovh
+  types do not, so the provider leaves it empty. The change is additive:
+  existing manifests and stored objects are unaffected.
+- Go API: the core Crossplane types (`Reference`, `Selector`,
+  `SecretKeySelector`, `ManagedResourceSpec`, ...) now come from
+  `github.com/crossplane/crossplane/apis/v2/core/v2` instead of
+  `github.com/crossplane/crossplane-runtime/v2/apis/common/{v1,v2}`, which no
+  longer exists. The embedded fields are renamed too: `Status.ResourceStatus`
+  becomes `Status.ManagedResourceStatus` on every managed resource, and
+  `Spec.ResourceSpec` becomes `Spec.ClusterManagedResourceSpec` on
+  cluster-scoped ones. Only Go code importing `apis/{cluster,namespaced}/...`
+  directly needs to change.
+
+### Changed
+- Go moves from 1.27.3 to 1.27.4, which fixes GO-2026-6859 in `net/http`.
+
+### Upgrade notes
+- Requires Crossplane v2.0 or later. Verified with a fresh install on
+  Crossplane 2.0.2 and an in-place upgrade from v2.23.1 on Crossplane 2.1.3
+  and 2.4.2, where the new package is a drop-in replacement.
+- crossplane-runtime now adds the `finalizer.providerconfigusage.crossplane.io`
+  finalizer to the ProviderConfigUsage of each managed resource it reconciles,
+  so a ProviderConfig stays protected while its managed resources are being
+  deleted
+  ([crossplane-runtime#1113](https://github.com/crossplane/crossplane-runtime/pull/1113)).
+  Earlier provider-ovh releases do not know about this finalizer. After a
+  rollback to one of them, usages can stay stuck on it and block ProviderConfig
+  and namespace deletion. To clean up, remove the finalizer from
+  `providerconfigusages.ovh.edixos.io` and
+  `providerconfigusages.ovh.m.edixos.io` (the latter are namespaced).
+  Rolling forward again to this release also releases them, as an
+  alternative to the manual cleanup.
+- controller-runtime v0.23 turns on its priority queue for all controllers by
+  default. The provider does not override this.
+
+### Known issues
+- On Crossplane 2.4.x, deleting an `IAMResourceGroup` can rarely get stuck
+  (3 of 34 deletes in testing). The finalizer removal hits a conflict, the
+  next reconcile reads the already deleted group, and the OVH Terraform
+  provider 2.23.0 returns that 404 as an error instead of treating the
+  resource as gone. Upgrading the OVH Terraform provider to 2.24.0 or later,
+  in a follow-up PR, fixes it.
+
 ## v2.23.1 - 2026-10-26
 ### Fixed
 - `ProjectDatabasePostgresqlUser`: refresh no longer fails with

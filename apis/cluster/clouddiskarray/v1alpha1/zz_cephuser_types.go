@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CephUserInitParameters struct {
@@ -130,8 +130,8 @@ type PoolPermissionsParameters struct {
 
 // CephUserSpec defines the desired state of CephUser
 type CephUserSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     CephUserParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   CephUserParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -147,8 +147,8 @@ type CephUserSpec struct {
 
 // CephUserStatus defines the observed state of CephUser.
 type CephUserStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        CephUserObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               CephUserObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

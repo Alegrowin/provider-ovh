@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type APIServerInitParameters struct {
@@ -155,11 +154,11 @@ type ClusterInitParameters struct {
 
 	// Reference to a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDRef *v1.NamespacedReference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
+	NodesSubnetIDRef *v2.NamespacedReference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDSelector *v1.NamespacedSelector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
+	NodesSubnetIDSelector *v2.NamespacedSelector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
 	Plan *string `json:"plan,omitempty" tf:"plan,omitempty"`
@@ -174,11 +173,11 @@ type ClusterInitParameters struct {
 
 	// Reference to a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDRef *v1.NamespacedReference `json:"privateNetworkIdRef,omitempty" tf:"-"`
+	PrivateNetworkIDRef *v2.NamespacedReference `json:"privateNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDSelector *v1.NamespacedSelector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
+	PrivateNetworkIDSelector *v2.NamespacedSelector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
 
 	// a valid OVHcloud public cloud region ID in which the kubernetes cluster will be available. Ex.: "GRA9". Defaults to all public cloud regions. Changing this value recreates the resource.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
@@ -346,11 +345,11 @@ type ClusterParameters struct {
 
 	// Reference to a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDRef *v1.NamespacedReference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
+	NodesSubnetIDRef *v2.NamespacedReference `json:"nodesSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in network to populate nodesSubnetId.
 	// +kubebuilder:validation:Optional
-	NodesSubnetIDSelector *v1.NamespacedSelector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
+	NodesSubnetIDSelector *v2.NamespacedSelector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
 	// +kubebuilder:validation:Optional
@@ -368,11 +367,11 @@ type ClusterParameters struct {
 
 	// Reference to a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDRef *v1.NamespacedReference `json:"privateNetworkIdRef,omitempty" tf:"-"`
+	PrivateNetworkIDRef *v2.NamespacedReference `json:"privateNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a PrivateNetwork in network to populate privateNetworkId.
 	// +kubebuilder:validation:Optional
-	PrivateNetworkIDSelector *v1.NamespacedSelector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
+	PrivateNetworkIDSelector *v2.NamespacedSelector `json:"privateNetworkIdSelector,omitempty" tf:"-"`
 
 	// a valid OVHcloud public cloud region ID in which the kubernetes cluster will be available. Ex.: "GRA9". Defaults to all public cloud regions. Changing this value recreates the resource.
 	// +kubebuilder:validation:Optional
@@ -951,8 +950,8 @@ type ClusterSpec struct {
 
 // ClusterStatus defines the observed state of Cluster.
 type ClusterStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ClusterObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ClusterObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
