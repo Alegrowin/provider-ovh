@@ -440,6 +440,18 @@ spec:
                     type: string
                   currentState:
                     properties:
+                      attachments:
+                        items:
+                          properties:
+                            accessLevel:
+                              description: Access level the instance declares for
+                                the file share (`READ_WRITE`, `READ_ONLY`)
+                              type: string
+                            id:
+                              description: Instance ID
+                              type: string
+                          type: object
+                        type: array
                       capabilities:
                         items:
                           properties:
@@ -500,6 +512,10 @@ spec:
                       size:
                         description: Size of the file share in GB
                         type: number
+                      status:
+                        description: File share status as reported by the infrastructure
+                          (`AVAILABLE`, `CREATING`, `EXTENDING`, `ERROR`, ...)
+                        type: string
                     type: object
                   description:
                     description: File share description

@@ -13,7 +13,7 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
-type AclsInitParameters struct {
+type ProjectDatabaseOpensearchUserAclsInitParameters struct {
 
 	// Pattern of the ACL.
 	// Pattern of the ACL
@@ -24,7 +24,7 @@ type AclsInitParameters struct {
 	Permission *string `json:"permission,omitempty" tf:"permission,omitempty"`
 }
 
-type AclsObservation struct {
+type ProjectDatabaseOpensearchUserAclsObservation struct {
 
 	// Pattern of the ACL.
 	// Pattern of the ACL
@@ -35,7 +35,7 @@ type AclsObservation struct {
 	Permission *string `json:"permission,omitempty" tf:"permission,omitempty"`
 }
 
-type AclsParameters struct {
+type ProjectDatabaseOpensearchUserAclsParameters struct {
 
 	// Pattern of the ACL.
 	// Pattern of the ACL
@@ -52,7 +52,7 @@ type ProjectDatabaseOpensearchUserInitParameters struct {
 
 	// Acls of the user.
 	// Acls of the user
-	Acls []AclsInitParameters `json:"acls,omitempty" tf:"acls,omitempty"`
+	Acls []ProjectDatabaseOpensearchUserAclsInitParameters `json:"acls,omitempty" tf:"acls,omitempty"`
 
 	// Cluster ID.
 	// Id of the database cluster
@@ -83,7 +83,7 @@ type ProjectDatabaseOpensearchUserObservation struct {
 
 	// Acls of the user.
 	// Acls of the user
-	Acls []AclsObservation `json:"acls,omitempty" tf:"acls,omitempty"`
+	Acls []ProjectDatabaseOpensearchUserAclsObservation `json:"acls,omitempty" tf:"acls,omitempty"`
 
 	// Cluster ID.
 	// Id of the database cluster
@@ -117,7 +117,7 @@ type ProjectDatabaseOpensearchUserParameters struct {
 	// Acls of the user.
 	// Acls of the user
 	// +kubebuilder:validation:Optional
-	Acls []AclsParameters `json:"acls,omitempty" tf:"acls,omitempty"`
+	Acls []ProjectDatabaseOpensearchUserAclsParameters `json:"acls,omitempty" tf:"acls,omitempty"`
 
 	// Cluster ID.
 	// Id of the database cluster

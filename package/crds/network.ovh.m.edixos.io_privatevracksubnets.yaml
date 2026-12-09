@@ -90,6 +90,18 @@ spec:
                   gatewayIp:
                     description: Default gateway IP address
                     type: string
+                  hostRoutes:
+                    items:
+                      properties:
+                        destination:
+                          description: CIDR reached through the next hop
+                          type: string
+                        nextHop:
+                          description: IP address, inside the subnet, that traffic
+                            to the destination is sent to
+                          type: string
+                      type: object
+                    type: array
                   name:
                     description: Subnet name
                     type: string
@@ -229,6 +241,18 @@ spec:
                   gatewayIp:
                     description: Default gateway IP address
                     type: string
+                  hostRoutes:
+                    items:
+                      properties:
+                        destination:
+                          description: CIDR reached through the next hop
+                          type: string
+                        nextHop:
+                          description: IP address, inside the subnet, that traffic
+                            to the destination is sent to
+                          type: string
+                      type: object
+                    type: array
                   name:
                     description: Subnet name
                     type: string
@@ -521,6 +545,18 @@ spec:
                   gatewayIp:
                     description: Default gateway IP address
                     type: string
+                  hostRoutes:
+                    items:
+                      properties:
+                        destination:
+                          description: CIDR reached through the next hop
+                          type: string
+                        nextHop:
+                          description: IP address, inside the subnet, that traffic
+                            to the destination is sent to
+                          type: string
+                      type: object
+                    type: array
                   id:
                     type: string
                   name:

@@ -96,7 +96,7 @@ type ObjectBucketInitParameters struct {
 
 	ObjectLock *ObjectBucketObjectLockInitParameters `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
-	// Owner user identifier
+	// Container owner user ID.
 	OwnerUserID *string `json:"ownerUserId,omitempty" tf:"owner_user_id,omitempty"`
 
 	// Upper-case region identifier where the bucket will be created (e.g. `GRA`, `SBG`, `BHS`)
@@ -114,31 +114,51 @@ type ObjectBucketInitParameters struct {
 
 type ObjectBucketObjectLockInitParameters struct {
 
-	// Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+	// Default retention mode (`COMPLIANCE`, `GOVERNANCE`); requires `retention_days` or `retention_years`, and `status = "ENABLED"`
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
-	// Number of days to retain objects
+	// Number of days the default retention rule locks new objects for; requires `mode`, exclusive with `retention_years`
 	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// Number of years the default retention rule locks new objects for; requires `mode`, exclusive with `retention_days`
+	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (`ENABLED`, `DISABLED`), with or without a default retention rule. Defaults to `ENABLED`
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectBucketObjectLockObservation struct {
 
-	// Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+	// Default retention mode (`COMPLIANCE`, `GOVERNANCE`); requires `retention_days` or `retention_years`, and `status = "ENABLED"`
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
-	// Number of days to retain objects
+	// Number of days the default retention rule locks new objects for; requires `mode`, exclusive with `retention_years`
 	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// Number of years the default retention rule locks new objects for; requires `mode`, exclusive with `retention_days`
+	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (`ENABLED`, `DISABLED`), with or without a default retention rule. Defaults to `ENABLED`
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectBucketObjectLockParameters struct {
 
-	// Object lock retention mode (`COMPLIANCE`, `GOVERNANCE`)
+	// Default retention mode (`COMPLIANCE`, `GOVERNANCE`); requires `retention_days` or `retention_years`, and `status = "ENABLED"`
 	// +kubebuilder:validation:Optional
-	Mode *string `json:"mode" tf:"mode,omitempty"`
+	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
-	// Number of days to retain objects
+	// Number of days the default retention rule locks new objects for; requires `mode`, exclusive with `retention_years`
 	// +kubebuilder:validation:Optional
-	RetentionDays *float64 `json:"retentionDays" tf:"retention_days,omitempty"`
+	RetentionDays *float64 `json:"retentionDays,omitempty" tf:"retention_days,omitempty"`
+
+	// Number of years the default retention rule locks new objects for; requires `mode`, exclusive with `retention_days`
+	// +kubebuilder:validation:Optional
+	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (`ENABLED`, `DISABLED`), with or without a default retention rule. Defaults to `ENABLED`
+	// +kubebuilder:validation:Optional
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectBucketObservation struct {
@@ -160,7 +180,7 @@ type ObjectBucketObservation struct {
 
 	ObjectLock *ObjectBucketObjectLockObservation `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
-	// Owner user identifier
+	// Container owner user ID.
 	OwnerUserID *string `json:"ownerUserId,omitempty" tf:"owner_user_id,omitempty"`
 
 	// Upper-case region identifier where the bucket will be created (e.g. `GRA`, `SBG`, `BHS`)
@@ -194,7 +214,7 @@ type ObjectBucketParameters struct {
 	// +kubebuilder:validation:Optional
 	ObjectLock *ObjectBucketObjectLockParameters `json:"objectLock,omitempty" tf:"object_lock,omitempty"`
 
-	// Owner user identifier
+	// Container owner user ID.
 	// +kubebuilder:validation:Optional
 	OwnerUserID *string `json:"ownerUserId,omitempty" tf:"owner_user_id,omitempty"`
 
@@ -247,6 +267,9 @@ type ObjectLockObservation struct {
 
 	// Number of years to retain objects
 	RetentionYears *float64 `json:"retentionYears,omitempty" tf:"retention_years,omitempty"`
+
+	// Whether object lock is armed on the bucket (ENABLED, DISABLED)
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ObjectLockParameters struct {

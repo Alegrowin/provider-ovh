@@ -153,6 +153,35 @@ type PrivateVrackSubnetCurrentStateObservation struct {
 type PrivateVrackSubnetCurrentStateParameters struct {
 }
 
+type PrivateVrackSubnetHostRoutesInitParameters struct {
+
+	// CIDR reached through the next hop
+	Destination *string `json:"destination,omitempty" tf:"destination,omitempty"`
+
+	// IP address, inside the subnet, that traffic to the destination is sent to
+	NextHop *string `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
+}
+
+type PrivateVrackSubnetHostRoutesObservation struct {
+
+	// CIDR reached through the next hop
+	Destination *string `json:"destination,omitempty" tf:"destination,omitempty"`
+
+	// IP address, inside the subnet, that traffic to the destination is sent to
+	NextHop *string `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
+}
+
+type PrivateVrackSubnetHostRoutesParameters struct {
+
+	// CIDR reached through the next hop
+	// +kubebuilder:validation:Optional
+	Destination *string `json:"destination,omitempty" tf:"destination,omitempty"`
+
+	// IP address, inside the subnet, that traffic to the destination is sent to
+	// +kubebuilder:validation:Optional
+	NextHop *string `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
+}
+
 type PrivateVrackSubnetInitParameters struct {
 	AllocationPools []AllocationPoolsInitParameters `json:"allocationPools,omitempty" tf:"allocation_pools,omitempty"`
 
@@ -173,6 +202,8 @@ type PrivateVrackSubnetInitParameters struct {
 
 	// Default gateway IP address
 	GatewayIP *string `json:"gatewayIp,omitempty" tf:"gateway_ip,omitempty"`
+
+	HostRoutes []PrivateVrackSubnetHostRoutesInitParameters `json:"hostRoutes,omitempty" tf:"host_routes,omitempty"`
 
 	// Subnet name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -227,6 +258,8 @@ type PrivateVrackSubnetObservation struct {
 	// Default gateway IP address
 	GatewayIP *string `json:"gatewayIp,omitempty" tf:"gateway_ip,omitempty"`
 
+	HostRoutes []PrivateVrackSubnetHostRoutesObservation `json:"hostRoutes,omitempty" tf:"host_routes,omitempty"`
+
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Subnet name
@@ -276,6 +309,9 @@ type PrivateVrackSubnetParameters struct {
 	// Default gateway IP address
 	// +kubebuilder:validation:Optional
 	GatewayIP *string `json:"gatewayIp,omitempty" tf:"gateway_ip,omitempty"`
+
+	// +kubebuilder:validation:Optional
+	HostRoutes []PrivateVrackSubnetHostRoutesParameters `json:"hostRoutes,omitempty" tf:"host_routes,omitempty"`
 
 	// Subnet name
 	// +kubebuilder:validation:Optional

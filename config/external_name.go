@@ -597,6 +597,7 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	// Public Cloud vRack network Framework resources
 	"ovh_cloud_network_private_vrack":        config.IdentifierFromProvider,
 	"ovh_cloud_network_private_vrack_subnet": config.IdentifierFromProvider,
+	"ovh_cloud_private_endpoint":             config.IdentifierFromProvider,
 
 	// Key Management Service (Key Manager) Framework resources
 	"ovh_cloud_key_manager_container":          config.IdentifierFromProvider,
@@ -613,6 +614,10 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"ovh_cloud_storage_file_share_network":                            config.IdentifierFromProvider,
 	"ovh_cloud_storage_file_share_snapshot":                           config.IdentifierFromProvider,
 	"ovh_cloud_storage_object_bucket":                                 config.IdentifierFromProvider,
+	"ovh_cloud_storage_object_bucket_lifecycle":                       config.IdentifierFromProvider,
+	"ovh_cloud_storage_object_bucket_replication":                     config.IdentifierFromProvider,
+	"ovh_cloud_storage_object_bucket_replication_job":                 config.IdentifierFromProvider,
+	"ovh_cloud_storage_swift_container":                               config.IdentifierFromProvider,
 	"ovh_cloud_project_file_storage_share":                            config.IdentifierFromProvider,
 	"ovh_cloud_project_file_storage_share_network":                    config.IdentifierFromProvider,
 	"ovh_cloud_project_storage_object_bucket_lifecycle_configuration": config.IdentifierFromProvider,
@@ -625,11 +630,30 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	// Email domain Framework resources
 	"ovh_email_domain_account":     config.IdentifierFromProvider,
 	"ovh_email_domain_dkim":        config.IdentifierFromProvider,
+	"ovh_email_domain_filter":      config.IdentifierFromProvider,
 	"ovh_email_domain_redirection": config.IdentifierFromProvider,
 
 	// Cloud Disk Array (dedicated Ceph) Framework resources
 	"ovh_dedicated_ceph_pool": config.IdentifierFromProvider,
 	"ovh_dedicated_ceph_user": config.IdentifierFromProvider,
+
+	// Hosted Private Cloud (dedicated cloud) Framework resources
+	"ovh_dedicated_cloud_user":              config.IdentifierFromProvider,
+	"ovh_dedicated_cloud_user_object_right": config.IdentifierFromProvider,
+
+	// Cloud Databases API v2 Framework resources
+	"ovh_cloud_managed_analytics":                           config.IdentifierFromProvider,
+	"ovh_cloud_managed_analytics_clickhouse_database":       config.IdentifierFromProvider,
+	"ovh_cloud_managed_analytics_clickhouse_user":           config.IdentifierFromProvider,
+	"ovh_cloud_managed_analytics_opensearch_user":           config.IdentifierFromProvider,
+	"ovh_cloud_managed_analytics_user":                      config.IdentifierFromProvider,
+	"ovh_cloud_managed_database":                            config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_database":                   config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_mongodb_user":               config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_postgresql_connection_pool": config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_postgresql_user":            config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_user":                       config.IdentifierFromProvider,
+	"ovh_cloud_managed_database_valkey_user":                config.IdentifierFromProvider,
 
 	// Web Cloud private database Framework resources
 	"ovh_hosting_privatedatabase_webhosting_network": config.IdentifierFromProvider,

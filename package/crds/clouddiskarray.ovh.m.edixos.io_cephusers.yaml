@@ -58,6 +58,9 @@ spec:
             properties:
               forProvider:
                 properties:
+                  discardKey:
+                    description: Do not keep the key of the user in the state
+                    type: boolean
                   name:
                     description: Name of the user
                     type: string
@@ -101,6 +104,9 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  discardKey:
+                    description: Do not keep the key of the user in the state
+                    type: boolean
                   name:
                     description: Name of the user
                     type: string
@@ -203,6 +209,9 @@ spec:
             properties:
               atProvider:
                 properties:
+                  discardKey:
+                    description: Do not keep the key of the user in the state
+                    type: boolean
                   id:
                     type: string
                   mdsCaps:

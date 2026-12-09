@@ -205,6 +205,10 @@ spec:
                       Registry name
                       Registry name
                     type: string
+                  oidcCallbackUri:
+                    description: Callback URI to register on the OIDC provider, built
+                      from the registry url
+                    type: string
                   plan:
                     description: |-
                       Plan of the registry

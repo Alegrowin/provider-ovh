@@ -48,6 +48,9 @@ type ContainerRegistryObservation struct {
 	// Registry name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// Callback URI to register on the OIDC provider, built from the registry url
+	OidcCallbackURI *string `json:"oidcCallbackUri,omitempty" tf:"oidc_callback_uri,omitempty"`
+
 	// Plan of the registry
 	// Plan of the registry
 	Plan []PlanObservation `json:"plan,omitempty" tf:"plan,omitempty"`

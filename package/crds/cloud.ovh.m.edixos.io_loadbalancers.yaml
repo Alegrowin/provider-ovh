@@ -73,7 +73,8 @@ spec:
                   network:
                     properties:
                       id:
-                        description: ID of the network for the VIP
+                        description: ID of the network for the VIP. When omitted,
+                          the network of subnet_id is used
                         type: string
                       ip:
                         description: IP of the VIP. Inside the subnet CIDR it pins
@@ -120,7 +121,8 @@ spec:
                   network:
                     properties:
                       id:
-                        description: ID of the network for the VIP
+                        description: ID of the network for the VIP. When omitted,
+                          the network of subnet_id is used
                         type: string
                       ip:
                         description: IP of the VIP. Inside the subnet CIDR it pins
@@ -294,7 +296,8 @@ spec:
                   network:
                     properties:
                       id:
-                        description: ID of the network for the VIP
+                        description: ID of the network for the VIP. When omitted,
+                          the network of subnet_id is used
                         type: string
                       ip:
                         description: IP of the VIP. Inside the subnet CIDR it pins

@@ -957,6 +957,11 @@ func (in *ContainerRegistryObservation) DeepCopyInto(out *ContainerRegistryObser
 		*out = new(string)
 		**out = **in
 	}
+	if in.OidcCallbackURI != nil {
+		in, out := &in.OidcCallbackURI, &out.OidcCallbackURI
+		*out = new(string)
+		**out = **in
+	}
 	if in.Plan != nil {
 		in, out := &in.Plan, &out.Plan
 		*out = make([]PlanObservation, len(*in))

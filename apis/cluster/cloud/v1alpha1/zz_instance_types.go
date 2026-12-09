@@ -188,7 +188,7 @@ type InstanceInitParameters struct {
 
 	Networks []InstanceNetworksInitParameters `json:"networks,omitempty" tf:"networks,omitempty"`
 
-	// Desired power state: `ACTIVE`, `SHUTOFF` or `SHELVED` (defaults to `ACTIVE`)
+	// Desired power state: `ACTIVE`, `SHUTOFF`, `SHELVED`, `PAUSED` or `SUSPENDED` (defaults to `ACTIVE`)
 	PowerState *string `json:"powerState,omitempty" tf:"power_state,omitempty"`
 
 	// Region where the instance is created
@@ -217,8 +217,10 @@ type InstanceInitParameters struct {
 	// Cloud-init user data injected at boot, base64-encoded (standard encoding, 65535 bytes max). Pass it through `base64encode()`. **WARNING**: changing this value to another non-empty one **reinstalls the instance** (rebuild on the current image — the root disk is wiped); setting it to `""` is an explicit clear and **also reinstalls the instance**; removing the argument from the configuration only drops it from state, the instance keeps the user data it booted with and is **not** rebuilt
 	UserDataSecretRef *v2.SecretKeySelector `json:"userDataSecretRef,omitempty" tf:"-"`
 
-	// IDs of block-storage volumes attached to the instance
+	// IDs of block-storage volumes attached to the instance. DEPRECATED: use volumes, which carries the role of each volume. Cannot be combined with volumes. Without image_id, the first volume is the boot volume. Removing the attribute keeps the volumes attached: set volumes = [] to detach every data volume
 	VolumeIds []*string `json:"volumeIds,omitempty" tf:"volume_ids,omitempty"`
+
+	Volumes []InstanceVolumesInitParameters `json:"volumes,omitempty" tf:"volumes,omitempty"`
 }
 
 type InstanceNetworksInitParameters struct {
@@ -299,7 +301,7 @@ type InstanceObservation struct {
 
 	Networks []InstanceNetworksObservation `json:"networks,omitempty" tf:"networks,omitempty"`
 
-	// Desired power state: `ACTIVE`, `SHUTOFF` or `SHELVED` (defaults to `ACTIVE`)
+	// Desired power state: `ACTIVE`, `SHUTOFF`, `SHELVED`, `PAUSED` or `SUSPENDED` (defaults to `ACTIVE`)
 	PowerState *string `json:"powerState,omitempty" tf:"power_state,omitempty"`
 
 	// Region where the instance is created
@@ -322,8 +324,10 @@ type InstanceObservation struct {
 	// Last modification date of the instance, as an RFC 3339 timestamp
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
-	// IDs of block-storage volumes attached to the instance
+	// IDs of block-storage volumes attached to the instance. DEPRECATED: use volumes, which carries the role of each volume. Cannot be combined with volumes. Without image_id, the first volume is the boot volume. Removing the attribute keeps the volumes attached: set volumes = [] to detach every data volume
 	VolumeIds []*string `json:"volumeIds,omitempty" tf:"volume_ids,omitempty"`
+
+	Volumes []InstanceVolumesObservation `json:"volumes,omitempty" tf:"volumes,omitempty"`
 }
 
 type InstanceParameters struct {
@@ -360,7 +364,7 @@ type InstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	Networks []InstanceNetworksParameters `json:"networks,omitempty" tf:"networks,omitempty"`
 
-	// Desired power state: `ACTIVE`, `SHUTOFF` or `SHELVED` (defaults to `ACTIVE`)
+	// Desired power state: `ACTIVE`, `SHUTOFF`, `SHELVED`, `PAUSED` or `SUSPENDED` (defaults to `ACTIVE`)
 	// +kubebuilder:validation:Optional
 	PowerState *string `json:"powerState,omitempty" tf:"power_state,omitempty"`
 
@@ -396,9 +400,12 @@ type InstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	UserDataSecretRef *v2.SecretKeySelector `json:"userDataSecretRef,omitempty" tf:"-"`
 
-	// IDs of block-storage volumes attached to the instance
+	// IDs of block-storage volumes attached to the instance. DEPRECATED: use volumes, which carries the role of each volume. Cannot be combined with volumes. Without image_id, the first volume is the boot volume. Removing the attribute keeps the volumes attached: set volumes = [] to detach every data volume
 	// +kubebuilder:validation:Optional
 	VolumeIds []*string `json:"volumeIds,omitempty" tf:"volume_ids,omitempty"`
+
+	// +kubebuilder:validation:Optional
+	Volumes []InstanceVolumesParameters `json:"volumes,omitempty" tf:"volumes,omitempty"`
 }
 
 type InstanceSharesInitParameters struct {
@@ -428,6 +435,35 @@ type InstanceSharesParameters struct {
 	// Identifier of the file storage share to attach. Adding the reference attaches the share to the instance, removing it detaches it
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id" tf:"id,omitempty"`
+}
+
+type InstanceVolumesInitParameters struct {
+
+	// ID of the block-storage volume
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Role of the volume: DATA (default) or BOOT. At most one volume can be BOOT, only when image_id is omitted. Changing which volume is BOOT replaces the instance
+	Role *string `json:"role,omitempty" tf:"role,omitempty"`
+}
+
+type InstanceVolumesObservation struct {
+
+	// ID of the block-storage volume
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Role of the volume: DATA (default) or BOOT. At most one volume can be BOOT, only when image_id is omitted. Changing which volume is BOOT replaces the instance
+	Role *string `json:"role,omitempty" tf:"role,omitempty"`
+}
+
+type InstanceVolumesParameters struct {
+
+	// ID of the block-storage volume
+	// +kubebuilder:validation:Optional
+	ID *string `json:"id" tf:"id,omitempty"`
+
+	// Role of the volume: DATA (default) or BOOT. At most one volume can be BOOT, only when image_id is omitted. Changing which volume is BOOT replaces the instance
+	// +kubebuilder:validation:Optional
+	Role *string `json:"role,omitempty" tf:"role,omitempty"`
 }
 
 type NetworksInitParameters struct {
@@ -492,6 +528,9 @@ type VolumesObservation struct {
 
 	// Display name of the attached volume
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Role of the volume for the instance: BOOT for the root volume of an instance booted from a volume, DATA for any other volume
+	Role *string `json:"role,omitempty" tf:"role,omitempty"`
 
 	// Size of the attached volume, in GB
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`

@@ -29,6 +29,9 @@ type BlockVolumeBackupCurrentStateObservation struct {
 	// Size of the backup in GB
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
 
+	// Backup status (`AVAILABLE`, `CREATING`, `DELETED`, `DELETING`, `ERROR`, `ERROR_DELETING`, `ERROR_RESTORING`, `RESTORING`, `UNMANAGING`)
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
+
 	// ID of the backed-up volume
 	VolumeID *string `json:"volumeId,omitempty" tf:"volume_id,omitempty"`
 }

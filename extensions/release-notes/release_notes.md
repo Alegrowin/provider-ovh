@@ -4,7 +4,44 @@
 
 ## Unreleased
 
+### Added
+Twenty new managed resources, each in both the cluster-scoped
+(`*.ovh.edixos.io`) and namespaced (`*.ovh.m.edixos.io`) API groups, wrapping
+the resources upstream added between 2.24.0 and 2.26.0:
+
+- `databases`: the Cloud Databases API v2 — `ManagedDatabase`
+  (`ovh_cloud_managed_database`, MongoDB, MySQL, PostgreSQL or Valkey) with
+  `ManagedDatabaseDatabase`, `ManagedDatabaseUser`,
+  `ManagedDatabaseMongodbUser`, `ManagedDatabasePostgresqlUser`,
+  `ManagedDatabaseValkeyUser` and `ManagedDatabasePostgresqlConnectionPool`,
+  and `ManagedAnalytics` (`ovh_cloud_managed_analytics`, ClickHouse, Grafana,
+  Kafka, Kafka Connect, Kafka MirrorMaker or OpenSearch) with
+  `ManagedAnalyticsClickhouseDatabase`, `ManagedAnalyticsClickhouseUser`,
+  `ManagedAnalyticsOpensearchUser` and `ManagedAnalyticsUser`. `serviceId`
+  resolves by reference or selector to the parent `ManagedDatabase` or
+  `ManagedAnalytics`; on `ManagedDatabasePostgresqlConnectionPool`,
+  `databaseId` and `userId` resolve to `ManagedDatabaseDatabase` and
+  `ManagedDatabasePostgresqlUser`.
+- `storage`: `ObjectBucketLifecycle`, `ObjectBucketReplication` and
+  `ObjectBucketReplicationJob` (`ovh_cloud_storage_object_bucket_lifecycle`,
+  `_replication`, `_replication_job`), whose `bucketId` resolves to an
+  `ObjectBucket`, and `SwiftContainer` (`ovh_cloud_storage_swift_container`).
+- `network`: `PrivateEndpoint` (`ovh_cloud_private_endpoint`); `networkId` and
+  `subnetId` resolve to a `PrivateVrackNetwork` and a `PrivateVrackSubnet`.
+- `dedicated`: `CloudUser` and `CloudUserObjectRight`
+  (`ovh_dedicated_cloud_user`, `ovh_dedicated_cloud_user_object_right`), for
+  Hosted Private Cloud users.
+- `email`: `DomainFilter` (`ovh_email_domain_filter`).
+
 ### Fixed
+- Deleting a managed resource no longer gets stuck when its external resource
+  is already gone. From 2.24.0 the OVH Terraform provider treats a 404 as
+  "deleted" for about 60 resources, among them `ovh_iam_resource_group` and
+  `ovh_cloud_project_user_s3_credential`
+  ([ovh/terraform-provider-ovh#1528](https://github.com/ovh/terraform-provider-ovh/pull/1528)).
+  On Crossplane 2.4.x, an `IAMResourceGroup` delete could stay stuck after a
+  finalizer-removal conflict, because the next reconcile read the deleted
+  group and 2.23.0 returned the 404 as an error.
 - A healthy managed resource whose observed state does not change no longer
   gets a new `Synced` condition `lastTransitionTime` on every poll, so its
   status update leaves the object unchanged and the API server makes no write
@@ -48,6 +85,34 @@
 
 ### Changed
 - Go moves from 1.27.3 to 1.27.4, which fixes GO-2026-6859 in `net/http`.
+- Upgrade OVH Terraform provider from 2.23.0 to 2.26.0. See the upstream
+  release notes for
+  [2.24.0](https://github.com/ovh/terraform-provider-ovh/releases/tag/v2.24.0),
+  [2.25.0](https://github.com/ovh/terraform-provider-ovh/releases/tag/v2.25.0) and
+  [2.26.0](https://github.com/ovh/terraform-provider-ovh/releases/tag/v2.26.0).
+- New optional fields on existing kinds: `Instance` `volumes` (each volume with
+  a `DATA` or `BOOT` role), `PrivateVrackSubnet` `hostRoutes`, `ObjectBucket`
+  `objectLock.status` and `objectLock.retentionYears`, `CephUser`
+  `discardKey` and `FileShareNetwork` `availabilityZone`; new status fields
+  on `ContainerRegistry` (`oidcCallbackUri`), `BlockVolumeBackup` and
+  `FileShare`.
+- `FileShareNetwork`: `networkId` is no longer required; the network of
+  `subnetId` is used when it is omitted. `Loadbalancer` `network.id` behaves
+  the same way upstream.
+- `ServerReinstallTask` (`ovh_dedicated_server_reinstall_task`) moves to
+  state schema version 1: upstream upgrades states saved before
+  `storage.erase` existed with `erase = true`.
+
+### Deprecated
+- Upstream deprecates the `ovh_cloud_project_*` Public Cloud resources in
+  favor of the `ovh_cloud_*` ones, and
+  `ovh_cloud_project_storage_object_bucket_lifecycle_configuration` and
+  `ovh_cloud_project_storage_replication_job` in favor of
+  `ovh_cloud_storage_object_bucket_lifecycle` and
+  `ovh_cloud_storage_object_bucket_replication_job`. The matching kinds here
+  keep working unchanged. The
+  [Public Cloud resources migration guide](https://registry.terraform.io/providers/ovh/ovh/latest/docs/guides/public_cloud_resources_migration)
+  maps each of them to its replacement.
 
 ### Upgrade notes
 - Requires Crossplane v2.0 or later. Verified with a fresh install on
@@ -67,14 +132,6 @@
   alternative to the manual cleanup.
 - controller-runtime v0.23 turns on its priority queue for all controllers by
   default. The provider does not override this.
-
-### Known issues
-- On Crossplane 2.4.x, deleting an `IAMResourceGroup` can rarely get stuck
-  (3 of 34 deletes in testing). The finalizer removal hits a conflict, the
-  next reconcile reads the already deleted group, and the OVH Terraform
-  provider 2.23.0 returns that 404 as an error instead of treating the
-  resource as gone. Upgrading the OVH Terraform provider to 2.24.0 or later,
-  in a follow-up PR, fixes it.
 
 ## v2.23.1 - 2026-10-26
 ### Fixed

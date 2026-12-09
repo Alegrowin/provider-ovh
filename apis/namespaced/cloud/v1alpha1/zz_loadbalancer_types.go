@@ -97,7 +97,7 @@ type LoadbalancerInitParameters struct {
 
 type LoadbalancerNetworkInitParameters struct {
 
-	// ID of the network for the VIP
+	// ID of the network for the VIP. When omitted, the network of subnet_id is used
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// IP of the VIP. Inside the subnet CIDR it pins the fixed VIP address, outside it must be an existing floating IP to associate. Left empty, the address is picked automatically
@@ -109,7 +109,7 @@ type LoadbalancerNetworkInitParameters struct {
 
 type LoadbalancerNetworkObservation struct {
 
-	// ID of the network for the VIP
+	// ID of the network for the VIP. When omitted, the network of subnet_id is used
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// IP of the VIP. Inside the subnet CIDR it pins the fixed VIP address, outside it must be an existing floating IP to associate. Left empty, the address is picked automatically
@@ -121,9 +121,9 @@ type LoadbalancerNetworkObservation struct {
 
 type LoadbalancerNetworkParameters struct {
 
-	// ID of the network for the VIP
+	// ID of the network for the VIP. When omitted, the network of subnet_id is used
 	// +kubebuilder:validation:Optional
-	ID *string `json:"id" tf:"id,omitempty"`
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// IP of the VIP. Inside the subnet CIDR it pins the fixed VIP address, outside it must be an existing floating IP to associate. Left empty, the address is picked automatically
 	// +kubebuilder:validation:Optional

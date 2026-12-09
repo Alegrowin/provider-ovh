@@ -37,7 +37,7 @@ type IPPoolsObservation struct {
 type IPPoolsParameters struct {
 }
 
-type SubnetInitParameters struct {
+type SubnetInitParameters_2 struct {
 
 	// Enable DHCP. Changing this forces a new resource to be created. Defaults to false.
 	DHCP *bool `json:"dhcp,omitempty" tf:"dhcp,omitempty"`
@@ -74,7 +74,7 @@ type SubnetInitParameters struct {
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
-type SubnetObservation struct {
+type SubnetObservation_2 struct {
 
 	// Ip Block representing the subnet cidr.
 	Cidr *string `json:"cidr,omitempty" tf:"cidr,omitempty"`
@@ -113,7 +113,7 @@ type SubnetObservation struct {
 	Start *string `json:"start,omitempty" tf:"start,omitempty"`
 }
 
-type SubnetParameters struct {
+type SubnetParameters_2 struct {
 
 	// Enable DHCP. Changing this forces a new resource to be created. Defaults to false.
 	// +kubebuilder:validation:Optional
@@ -161,7 +161,7 @@ type SubnetParameters struct {
 // SubnetSpec defines the desired state of Subnet
 type SubnetSpec struct {
 	v2.ClusterManagedResourceSpec `json:",inline"`
-	ForProvider                   SubnetParameters `json:"forProvider"`
+	ForProvider                   SubnetParameters_2 `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -172,13 +172,13 @@ type SubnetSpec struct {
 	// required on creation, but we do not desire to update them after creation,
 	// for example because of an external controller is managing them, like an
 	// autoscaler.
-	InitProvider SubnetInitParameters `json:"initProvider,omitempty"`
+	InitProvider SubnetInitParameters_2 `json:"initProvider,omitempty"`
 }
 
 // SubnetStatus defines the observed state of Subnet.
 type SubnetStatus struct {
 	v2.ManagedResourceStatus `json:",inline"`
-	AtProvider               SubnetObservation `json:"atProvider,omitempty"`
+	AtProvider               SubnetObservation_2 `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

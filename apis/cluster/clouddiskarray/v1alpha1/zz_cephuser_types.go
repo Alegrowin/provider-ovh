@@ -15,6 +15,9 @@ import (
 
 type CephUserInitParameters struct {
 
+	// Do not keep the key of the user in the state
+	DiscardKey *bool `json:"discardKey,omitempty" tf:"discard_key,omitempty"`
+
 	// Name of the user
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -25,6 +28,10 @@ type CephUserInitParameters struct {
 }
 
 type CephUserObservation struct {
+
+	// Do not keep the key of the user in the state
+	DiscardKey *bool `json:"discardKey,omitempty" tf:"discard_key,omitempty"`
+
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Capabilities of the user on the MDS daemons
@@ -46,6 +53,10 @@ type CephUserObservation struct {
 }
 
 type CephUserParameters struct {
+
+	// Do not keep the key of the user in the state
+	// +kubebuilder:validation:Optional
+	DiscardKey *bool `json:"discardKey,omitempty" tf:"discard_key,omitempty"`
 
 	// Name of the user
 	// +kubebuilder:validation:Optional

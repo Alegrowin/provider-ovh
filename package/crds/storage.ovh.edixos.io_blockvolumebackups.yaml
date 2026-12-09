@@ -398,6 +398,11 @@ spec:
                       size:
                         description: Size of the backup in GB
                         type: number
+                      status:
+                        description: Backup status (`AVAILABLE`, `CREATING`, `DELETED`,
+                          `DELETING`, `ERROR`, `ERROR_DELETING`, `ERROR_RESTORING`,
+                          `RESTORING`, `UNMANAGING`)
+                        type: string
                       volumeId:
                         description: ID of the backed-up volume
                         type: string

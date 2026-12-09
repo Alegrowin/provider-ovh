@@ -140,6 +140,7 @@ type ClusterInitParameters struct {
 	IPAllocationPolicy []IPAllocationPolicyInitParameters `json:"ipAllocationPolicy,omitempty" tf:"ip_allocation_policy,omitempty"`
 
 	// Selected mode for kube-proxy. Changing this value recreates the resource, including ETCD user data. Defaults to iptables.
+	// Selected mode for kube-proxy: `iptables` or `ipvs`. Only available on the `free` plan.
 	KubeProxyMode *string `json:"kubeProxyMode,omitempty" tf:"kube_proxy_mode,omitempty"`
 
 	// Subnet ID to use for Public Load Balancers, this subnet must belong to  private_network_id. Defaults to the same subnet as the nodes (see nodes_subnet_id). Requires private_network_id to be defined. See more network requirements in the documentation for more information.
@@ -161,6 +162,7 @@ type ClusterInitParameters struct {
 	NodesSubnetIDSelector *v2.NamespacedSelector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
+	// Plan of the MKS cluster: `free` or `standard`. Migration to another plan is not implemented yet.
 	Plan *string `json:"plan,omitempty" tf:"plan,omitempty"`
 
 	// The private network configuration. If this is set then the 2 parameters below shall be defined.
@@ -254,6 +256,7 @@ type ClusterObservation struct {
 	IsUpToDate *bool `json:"isUpToDate,omitempty" tf:"is_up_to_date,omitempty"`
 
 	// Selected mode for kube-proxy. Changing this value recreates the resource, including ETCD user data. Defaults to iptables.
+	// Selected mode for kube-proxy: `iptables` or `ipvs`. Only available on the `free` plan.
 	KubeProxyMode *string `json:"kubeProxyMode,omitempty" tf:"kube_proxy_mode,omitempty"`
 
 	// Subnet ID to use for Public Load Balancers, this subnet must belong to  private_network_id. Defaults to the same subnet as the nodes (see nodes_subnet_id). Requires private_network_id to be defined. See more network requirements in the documentation for more information.
@@ -273,6 +276,7 @@ type ClusterObservation struct {
 	NodesURL *string `json:"nodesUrl,omitempty" tf:"nodes_url,omitempty"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
+	// Plan of the MKS cluster: `free` or `standard`. Migration to another plan is not implemented yet.
 	Plan *string `json:"plan,omitempty" tf:"plan,omitempty"`
 
 	// The private network configuration. If this is set then the 2 parameters below shall be defined.
@@ -327,6 +331,7 @@ type ClusterParameters struct {
 	IPAllocationPolicy []IPAllocationPolicyParameters `json:"ipAllocationPolicy,omitempty" tf:"ip_allocation_policy,omitempty"`
 
 	// Selected mode for kube-proxy. Changing this value recreates the resource, including ETCD user data. Defaults to iptables.
+	// Selected mode for kube-proxy: `iptables` or `ipvs`. Only available on the `free` plan.
 	// +kubebuilder:validation:Optional
 	KubeProxyMode *string `json:"kubeProxyMode,omitempty" tf:"kube_proxy_mode,omitempty"`
 
@@ -352,6 +357,7 @@ type ClusterParameters struct {
 	NodesSubnetIDSelector *v2.NamespacedSelector `json:"nodesSubnetIdSelector,omitempty" tf:"-"`
 
 	// Plan of the MKS cluster free or standard. Default to free. Migration to another plan is not implemented yet.
+	// Plan of the MKS cluster: `free` or `standard`. Migration to another plan is not implemented yet.
 	// +kubebuilder:validation:Optional
 	Plan *string `json:"plan,omitempty" tf:"plan,omitempty"`
 

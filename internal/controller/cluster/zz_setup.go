@@ -46,6 +46,18 @@ import (
 	cephacl "github.com/edixos/provider-ovh/internal/controller/cluster/clouddiskarray/cephacl"
 	cephpool "github.com/edixos/provider-ovh/internal/controller/cluster/clouddiskarray/cephpool"
 	cephuser "github.com/edixos/provider-ovh/internal/controller/cluster/clouddiskarray/cephuser"
+	managedanalytics "github.com/edixos/provider-ovh/internal/controller/cluster/databases/managedanalytics"
+	managedanalyticsclickhousedatabase "github.com/edixos/provider-ovh/internal/controller/cluster/databases/managedanalyticsclickhousedatabase"
+	managedanalyticsclickhouseuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/managedanalyticsclickhouseuser"
+	managedanalyticsopensearchuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/managedanalyticsopensearchuser"
+	managedanalyticsuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/managedanalyticsuser"
+	manageddatabase "github.com/edixos/provider-ovh/internal/controller/cluster/databases/manageddatabase"
+	manageddatabasedatabase "github.com/edixos/provider-ovh/internal/controller/cluster/databases/manageddatabasedatabase"
+	manageddatabasemongodbuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/manageddatabasemongodbuser"
+	manageddatabasepostgresqlconnectionpool "github.com/edixos/provider-ovh/internal/controller/cluster/databases/manageddatabasepostgresqlconnectionpool"
+	manageddatabasepostgresqluser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/manageddatabasepostgresqluser"
+	manageddatabaseuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/manageddatabaseuser"
+	manageddatabasevalkeyuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/manageddatabasevalkeyuser"
 	projectdatabase "github.com/edixos/provider-ovh/internal/controller/cluster/databases/projectdatabase"
 	projectdatabaseclickhouseuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/projectdatabaseclickhouseuser"
 	projectdatabasedatabase "github.com/edixos/provider-ovh/internal/controller/cluster/databases/projectdatabasedatabase"
@@ -63,6 +75,8 @@ import (
 	projectdatabaseprometheus "github.com/edixos/provider-ovh/internal/controller/cluster/databases/projectdatabaseprometheus"
 	projectdatabaseuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/projectdatabaseuser"
 	projectdatabasevalkeyuser "github.com/edixos/provider-ovh/internal/controller/cluster/databases/projectdatabasevalkeyuser"
+	clouduser "github.com/edixos/provider-ovh/internal/controller/cluster/dedicated/clouduser"
+	clouduserobjectright "github.com/edixos/provider-ovh/internal/controller/cluster/dedicated/clouduserobjectright"
 	server "github.com/edixos/provider-ovh/internal/controller/cluster/dedicated/server"
 	serverreinstalltask "github.com/edixos/provider-ovh/internal/controller/cluster/dedicated/serverreinstalltask"
 	servernetworking "github.com/edixos/provider-ovh/internal/controller/cluster/dedicatedserver/servernetworking"
@@ -81,6 +95,7 @@ import (
 	zoneimport "github.com/edixos/provider-ovh/internal/controller/cluster/domain/zoneimport"
 	domainaccount "github.com/edixos/provider-ovh/internal/controller/cluster/email/domainaccount"
 	domaindkim "github.com/edixos/provider-ovh/internal/controller/cluster/email/domaindkim"
+	domainfilter "github.com/edixos/provider-ovh/internal/controller/cluster/email/domainfilter"
 	domainredirection "github.com/edixos/provider-ovh/internal/controller/cluster/email/domainredirection"
 	cloudgateway "github.com/edixos/provider-ovh/internal/controller/cluster/gateway/cloudgateway"
 	projectgateway "github.com/edixos/provider-ovh/internal/controller/cluster/gateway/projectgateway"
@@ -139,6 +154,7 @@ import (
 	nashapartition "github.com/edixos/provider-ovh/internal/controller/cluster/nas/nashapartition"
 	nashapartitionaccess "github.com/edixos/provider-ovh/internal/controller/cluster/nas/nashapartitionaccess"
 	nashapartitionsnapshot "github.com/edixos/provider-ovh/internal/controller/cluster/nas/nashapartitionsnapshot"
+	privateendpoint "github.com/edixos/provider-ovh/internal/controller/cluster/network/privateendpoint"
 	privatenetwork "github.com/edixos/provider-ovh/internal/controller/cluster/network/privatenetwork"
 	privatevracknetwork "github.com/edixos/provider-ovh/internal/controller/cluster/network/privatevracknetwork"
 	privatevracksubnet "github.com/edixos/provider-ovh/internal/controller/cluster/network/privatevracksubnet"
@@ -171,11 +187,15 @@ import (
 	filesharenetwork "github.com/edixos/provider-ovh/internal/controller/cluster/storage/filesharenetwork"
 	filesharesnapshot "github.com/edixos/provider-ovh/internal/controller/cluster/storage/filesharesnapshot"
 	objectbucket "github.com/edixos/provider-ovh/internal/controller/cluster/storage/objectbucket"
+	objectbucketlifecycle "github.com/edixos/provider-ovh/internal/controller/cluster/storage/objectbucketlifecycle"
+	objectbucketreplication "github.com/edixos/provider-ovh/internal/controller/cluster/storage/objectbucketreplication"
+	objectbucketreplicationjob "github.com/edixos/provider-ovh/internal/controller/cluster/storage/objectbucketreplicationjob"
 	projectfilestorageshare "github.com/edixos/provider-ovh/internal/controller/cluster/storage/projectfilestorageshare"
 	projectfilestoragesharenetwork "github.com/edixos/provider-ovh/internal/controller/cluster/storage/projectfilestoragesharenetwork"
 	projectregionstoragepresign "github.com/edixos/provider-ovh/internal/controller/cluster/storage/projectregionstoragepresign"
 	projectstoragelifecycleconfiguration "github.com/edixos/provider-ovh/internal/controller/cluster/storage/projectstoragelifecycleconfiguration"
 	projectstoragereplicationjob "github.com/edixos/provider-ovh/internal/controller/cluster/storage/projectstoragereplicationjob"
+	swiftcontainer "github.com/edixos/provider-ovh/internal/controller/cluster/storage/swiftcontainer"
 	projectworkflowbackup "github.com/edixos/provider-ovh/internal/controller/cluster/vminstances/projectworkflowbackup"
 	cloudproject "github.com/edixos/provider-ovh/internal/controller/cluster/vrack/cloudproject"
 	connectpopconfig "github.com/edixos/provider-ovh/internal/controller/cluster/vrack/connectpopconfig"
@@ -237,6 +257,18 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		cephacl.Setup,
 		cephpool.Setup,
 		cephuser.Setup,
+		managedanalytics.Setup,
+		managedanalyticsclickhousedatabase.Setup,
+		managedanalyticsclickhouseuser.Setup,
+		managedanalyticsopensearchuser.Setup,
+		managedanalyticsuser.Setup,
+		manageddatabase.Setup,
+		manageddatabasedatabase.Setup,
+		manageddatabasemongodbuser.Setup,
+		manageddatabasepostgresqlconnectionpool.Setup,
+		manageddatabasepostgresqluser.Setup,
+		manageddatabaseuser.Setup,
+		manageddatabasevalkeyuser.Setup,
 		projectdatabase.Setup,
 		projectdatabaseclickhouseuser.Setup,
 		projectdatabasedatabase.Setup,
@@ -254,6 +286,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		projectdatabaseprometheus.Setup,
 		projectdatabaseuser.Setup,
 		projectdatabasevalkeyuser.Setup,
+		clouduser.Setup,
+		clouduserobjectright.Setup,
 		server.Setup,
 		serverreinstalltask.Setup,
 		servernetworking.Setup,
@@ -272,6 +306,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		zoneimport.Setup,
 		domainaccount.Setup,
 		domaindkim.Setup,
+		domainfilter.Setup,
 		domainredirection.Setup,
 		cloudgateway.Setup,
 		projectgateway.Setup,
@@ -330,6 +365,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		nashapartition.Setup,
 		nashapartitionaccess.Setup,
 		nashapartitionsnapshot.Setup,
+		privateendpoint.Setup,
 		privatenetwork.Setup,
 		privatevracknetwork.Setup,
 		privatevracksubnet.Setup,
@@ -362,11 +398,15 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		filesharenetwork.Setup,
 		filesharesnapshot.Setup,
 		objectbucket.Setup,
+		objectbucketlifecycle.Setup,
+		objectbucketreplication.Setup,
+		objectbucketreplicationjob.Setup,
 		projectfilestorageshare.Setup,
 		projectfilestoragesharenetwork.Setup,
 		projectregionstoragepresign.Setup,
 		projectstoragelifecycleconfiguration.Setup,
 		projectstoragereplicationjob.Setup,
+		swiftcontainer.Setup,
 		projectworkflowbackup.Setup,
 		cloudproject.Setup,
 		connectpopconfig.Setup,
@@ -434,6 +474,18 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		cephacl.SetupGated,
 		cephpool.SetupGated,
 		cephuser.SetupGated,
+		managedanalytics.SetupGated,
+		managedanalyticsclickhousedatabase.SetupGated,
+		managedanalyticsclickhouseuser.SetupGated,
+		managedanalyticsopensearchuser.SetupGated,
+		managedanalyticsuser.SetupGated,
+		manageddatabase.SetupGated,
+		manageddatabasedatabase.SetupGated,
+		manageddatabasemongodbuser.SetupGated,
+		manageddatabasepostgresqlconnectionpool.SetupGated,
+		manageddatabasepostgresqluser.SetupGated,
+		manageddatabaseuser.SetupGated,
+		manageddatabasevalkeyuser.SetupGated,
 		projectdatabase.SetupGated,
 		projectdatabaseclickhouseuser.SetupGated,
 		projectdatabasedatabase.SetupGated,
@@ -451,6 +503,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		projectdatabaseprometheus.SetupGated,
 		projectdatabaseuser.SetupGated,
 		projectdatabasevalkeyuser.SetupGated,
+		clouduser.SetupGated,
+		clouduserobjectright.SetupGated,
 		server.SetupGated,
 		serverreinstalltask.SetupGated,
 		servernetworking.SetupGated,
@@ -469,6 +523,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		zoneimport.SetupGated,
 		domainaccount.SetupGated,
 		domaindkim.SetupGated,
+		domainfilter.SetupGated,
 		domainredirection.SetupGated,
 		cloudgateway.SetupGated,
 		projectgateway.SetupGated,
@@ -527,6 +582,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		nashapartition.SetupGated,
 		nashapartitionaccess.SetupGated,
 		nashapartitionsnapshot.SetupGated,
+		privateendpoint.SetupGated,
 		privatenetwork.SetupGated,
 		privatevracknetwork.SetupGated,
 		privatevracksubnet.SetupGated,
@@ -559,11 +615,15 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		filesharenetwork.SetupGated,
 		filesharesnapshot.SetupGated,
 		objectbucket.SetupGated,
+		objectbucketlifecycle.SetupGated,
+		objectbucketreplication.SetupGated,
+		objectbucketreplicationjob.SetupGated,
 		projectfilestorageshare.SetupGated,
 		projectfilestoragesharenetwork.SetupGated,
 		projectregionstoragepresign.SetupGated,
 		projectstoragelifecycleconfiguration.SetupGated,
 		projectstoragereplicationjob.SetupGated,
+		swiftcontainer.SetupGated,
 		projectworkflowbackup.SetupGated,
 		cloudproject.SetupGated,
 		connectpopconfig.SetupGated,
@@ -630,6 +690,18 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		cephacl.SetupWebhookWithManager,
 		cephpool.SetupWebhookWithManager,
 		cephuser.SetupWebhookWithManager,
+		managedanalytics.SetupWebhookWithManager,
+		managedanalyticsclickhousedatabase.SetupWebhookWithManager,
+		managedanalyticsclickhouseuser.SetupWebhookWithManager,
+		managedanalyticsopensearchuser.SetupWebhookWithManager,
+		managedanalyticsuser.SetupWebhookWithManager,
+		manageddatabase.SetupWebhookWithManager,
+		manageddatabasedatabase.SetupWebhookWithManager,
+		manageddatabasemongodbuser.SetupWebhookWithManager,
+		manageddatabasepostgresqlconnectionpool.SetupWebhookWithManager,
+		manageddatabasepostgresqluser.SetupWebhookWithManager,
+		manageddatabaseuser.SetupWebhookWithManager,
+		manageddatabasevalkeyuser.SetupWebhookWithManager,
 		projectdatabase.SetupWebhookWithManager,
 		projectdatabaseclickhouseuser.SetupWebhookWithManager,
 		projectdatabasedatabase.SetupWebhookWithManager,
@@ -647,6 +719,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		projectdatabaseprometheus.SetupWebhookWithManager,
 		projectdatabaseuser.SetupWebhookWithManager,
 		projectdatabasevalkeyuser.SetupWebhookWithManager,
+		clouduser.SetupWebhookWithManager,
+		clouduserobjectright.SetupWebhookWithManager,
 		server.SetupWebhookWithManager,
 		serverreinstalltask.SetupWebhookWithManager,
 		servernetworking.SetupWebhookWithManager,
@@ -665,6 +739,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		zoneimport.SetupWebhookWithManager,
 		domainaccount.SetupWebhookWithManager,
 		domaindkim.SetupWebhookWithManager,
+		domainfilter.SetupWebhookWithManager,
 		domainredirection.SetupWebhookWithManager,
 		cloudgateway.SetupWebhookWithManager,
 		projectgateway.SetupWebhookWithManager,
@@ -723,6 +798,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		nashapartition.SetupWebhookWithManager,
 		nashapartitionaccess.SetupWebhookWithManager,
 		nashapartitionsnapshot.SetupWebhookWithManager,
+		privateendpoint.SetupWebhookWithManager,
 		privatenetwork.SetupWebhookWithManager,
 		privatevracknetwork.SetupWebhookWithManager,
 		privatevracksubnet.SetupWebhookWithManager,
@@ -755,11 +831,15 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		filesharenetwork.SetupWebhookWithManager,
 		filesharesnapshot.SetupWebhookWithManager,
 		objectbucket.SetupWebhookWithManager,
+		objectbucketlifecycle.SetupWebhookWithManager,
+		objectbucketreplication.SetupWebhookWithManager,
+		objectbucketreplicationjob.SetupWebhookWithManager,
 		projectfilestorageshare.SetupWebhookWithManager,
 		projectfilestoragesharenetwork.SetupWebhookWithManager,
 		projectregionstoragepresign.SetupWebhookWithManager,
 		projectstoragelifecycleconfiguration.SetupWebhookWithManager,
 		projectstoragereplicationjob.SetupWebhookWithManager,
+		swiftcontainer.SetupWebhookWithManager,
 		projectworkflowbackup.SetupWebhookWithManager,
 		cloudproject.SetupWebhookWithManager,
 		connectpopconfig.SetupWebhookWithManager,

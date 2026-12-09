@@ -13,6 +13,21 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type AttachmentsInitParameters struct {
+}
+
+type AttachmentsObservation struct {
+
+	// Access level the instance declares for the file share (`READ_WRITE`, `READ_ONLY`)
+	AccessLevel *string `json:"accessLevel,omitempty" tf:"access_level,omitempty"`
+
+	// Instance ID
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+}
+
+type AttachmentsParameters struct {
+}
+
 type CapabilitiesInitParameters struct {
 }
 
@@ -96,6 +111,8 @@ type FileShareCurrentStateLocationParameters struct {
 }
 
 type FileShareCurrentStateObservation struct {
+	Attachments []AttachmentsObservation `json:"attachments,omitempty" tf:"attachments,omitempty"`
+
 	Capabilities []CapabilitiesObservation `json:"capabilities,omitempty" tf:"capabilities,omitempty"`
 
 	// File share description
@@ -121,6 +138,9 @@ type FileShareCurrentStateObservation struct {
 
 	// Size of the file share in GB
 	Size *float64 `json:"size,omitempty" tf:"size,omitempty"`
+
+	// File share status as reported by the infrastructure (`AVAILABLE`, `CREATING`, `EXTENDING`, `ERROR`, ...)
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type FileShareCurrentStateParameters struct {
